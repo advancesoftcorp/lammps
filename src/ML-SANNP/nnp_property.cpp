@@ -527,7 +527,7 @@ void Property::printProperty()
         fprintf(fp, "  %s%.3f%s\n", "  Rinner = ", this->rinner, " Angstrom");
         fprintf(fp, "  %s%.3f%s\n", "  Router = ", this->router, " Angstrom");
         fprintf(fp, "\n");
-        fprintf(fp, "  %s\n", "  [See Y.Huang, et al., Rhys. Rev. B 99, 064103 (2019)]");
+        fprintf(fp, "  %s\n", "  [See Y.Huang, et al., Phys. Rev. B 99, 064103 (2019)]");
         fprintf(fp, "\n");
     }
 
@@ -661,7 +661,7 @@ void Property::printProperty()
         fprintf(fp, "  %s%.3f%s\n", "  Rcut for C2    = ", this->rcutRadius, " Angstrom");
         fprintf(fp, "  %s%.3f%s\n", "  Rcut for C3    = ", this->rcutAngle,  " Angstrom");
         fprintf(fp, "\n");
-        fprintf(fp, "  %s\n", "  [See N.Artrith, et al., Rhys. Rev. B 96, 014112 (2017)]");
+        fprintf(fp, "  %s\n", "  [See N.Artrith, et al., Phys. Rev. B 96, 014112 (2017)]");
         fprintf(fp, "\n");
     }
 
