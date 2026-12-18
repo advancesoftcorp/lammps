@@ -51,14 +51,15 @@ PairNNP::~PairNNP()
         delete[] this->typeMap;
     }
 
-    if (this->property != nullptr)
-    {
-        delete this->property;
-    }
-
+    // arch refers to property in its destructor, so delete arch first
     if (this->arch != nullptr)
     {
         delete this->arch;
+    }
+
+    if (this->property != nullptr)
+    {
+        delete this->property;
     }
 
     if (allocated)
@@ -724,7 +725,7 @@ void PairNNP::coeff(int narg, char **arg)
     // check atomic types
     if (this->typeMap != nullptr)
     {
-        delete this->typeMap;
+        delete[] this->typeMap;
     }
 
     this->typeMap = new int[ntypes + 1];
@@ -774,6 +775,13 @@ void PairNNP::coeff(int narg, char **arg)
         }
     }
 
+    // arch refers to property in its destructor, so delete arch first
+    if (this->arch != nullptr)
+    {
+        delete this->arch;
+        this->arch = nullptr;
+    }
+
     if (this->property != nullptr)
     {
         delete this->property;
@@ -781,11 +789,6 @@ void PairNNP::coeff(int narg, char **arg)
 
     this->property = new Property();
     this->property->readProperty(fp, comm->me, comm->nprocs, world);
-
-    if (this->arch != nullptr)
-    {
-        delete this->arch;
-    }
 
     this->arch = new NNArch(ntypesEff, this->property, memory);
     this->arch->initLayers();
